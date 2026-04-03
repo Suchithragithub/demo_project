@@ -1,0 +1,87 @@
+<div class="login-page bk-img">
+  <div class="form-content">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+          <h1 class="text-center text-bold mt-4x">Student Login</h1>
+          <div class="well row pt-2x pb-3x bk-light">
+            <div class="col-md-8 col-md-offset-2">
+              <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                
+                <div *ngIf="error()" class="alert alert-danger" role="alert">
+                  <button type="button" class="close" (click)="error.set(null)">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                  {{ error() }}
+                </div>
+
+                <div *ngIf="loading()" class="text-center">
+                  <div class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                  <p>Authenticating...</p>
+                </div>
+
+                <div class="form-group" [class.has-error]="loginForm.get('regno')?.invalid && loginForm.get('regno')?.touched">
+                  <label for="regno" class="text-uppercase">Registration Number</label>
+                  <input 
+                    type="text" 
+                    class="form-control" 
+                    id="regno" 
+                    formControlName="regno"
+                    placeholder="Enter Registration Number"
+                    [disabled]="loading()">
+                  <span class="help-block" *ngIf="loginForm.get('regno')?.invalid && loginForm.get('regno')?.touched">
+                    {{ getFieldError('regno') }}
+                  </span>
+                </div>
+
+                <div class="form-group" [class.has-error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  <label for="password" class="text-uppercase">Password</label>
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password" 
+                    formControlName="password"
+                    placeholder="Enter Password"
+                    [disabled]="loading()">
+                  <span class="help-block" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                    {{ getFieldError('password') }}
+                  </span>
+                </div>
+
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-block"
+                  [disabled]="loading()">
+                  <span *ngIf="!loading()">Sign In</span>
+                  <span *ngIf="loading()">Signing In...</span>
+                </button>
+
+                <div class="text-center mt-3x">
+                  <a routerLink="/forgot-password" class="text-muted">
+                    <u>Forgot Password?</u>
+                  </a>
+                </div>
+
+                <div class="text-center mt-2x">
+                  <p class="text-muted">Don't have an account? 
+                    <a routerLink="/register" class="text-primary">
+                      <u>Register Here</u>
+                    </a>
+                  </p>
+                </div>
+
+                <div class="text-center mt-3x">
+                  <a routerLink="/admin/login" class="text-muted">
+                    <u>Admin Login</u>
+                  </a>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

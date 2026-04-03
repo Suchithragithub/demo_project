@@ -1,0 +1,59 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">User Activity Log</h2>
+
+        <div *ngIf="loading()" class="text-center">
+          <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </div>
+
+        <div *ngIf="error()" class="alert alert-danger alert-dismissible fade in" role="alert">
+          <button type="button" class="close" (click)="error.set(null)" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+          {{ error() }}
+        </div>
+
+        <div class="panel panel-default" *ngIf="!loading()">
+          <div class="panel-heading">User Login/Logout Activity</div>
+          <div class="panel-body">
+            <div class="table-responsive">
+              <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Student Reg No</th>
+                    <th>IP Address</th>
+                    <th>Login Time</th>
+                    <th>Logout Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let log of userLogs(); let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{ log.studentRegno || 'N/A' }}</td>
+                    <td>{{ log.userip || 'N/A' }}</td>
+                    <td>{{ formatDateTime(log.loginTime) }}</td>
+                    <td>{{ log.logout ? formatDateTime(log.logout) : 'Still Active' }}</td>
+                    <td>
+                      <span class="label" [ngClass]="getStatusClass(log.status)">
+                        {{ getStatusText(log.status) }}
+                      </span>
+                    </td>
+                  </tr>
+                  <tr *ngIf="userLogs().length === 0">
+                    <td colspan="6" class="text-center">No user activity logs found</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

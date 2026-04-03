@@ -1,0 +1,8 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.csproj.AssemblyReference.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.MvcApplicationPartsAssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Presentation\obj\Debug\net8.0\AcademicReferenceApi.Presentation.MvcApplicationPartsAssemblyInfo.cache

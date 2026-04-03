@@ -1,0 +1,17 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Infrastructure.deps.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Infrastructure.runtimeconfig.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Infrastructure.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Infrastructure.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\bin\Debug\net8.0\AcademicReferenceApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\Academic.17EA958E.Up2Date
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\refint\AcademicReferenceApi.Infrastructure.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.genruntimeconfig.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\ref\AcademicReferenceApi.Infrastructure.dll

@@ -1,0 +1,135 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">Edit Course</h2>
+        <div class="row">
+          <div class="col-md-10">
+            <div class="panel panel-default">
+              <div class="panel-heading">Course Info</div>
+              <div class="panel-body">
+                <div *ngIf="loading()" class="text-center">
+                  <div class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                </div>
+
+                <div *ngIf="error()" class="alert alert-danger" role="alert">
+                  {{ error() }}
+                </div>
+
+                <div *ngIf="successMessage()" class="alert alert-success" role="alert">
+                  {{ successMessage() }}
+                </div>
+
+                <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+                  <div class="form-group">
+                    <label for="courseCode">Course Code</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="courseCode"
+                      formControlName="courseCode"
+                      placeholder="Enter Course Code"
+                      [class.is-invalid]="courseForm.get('courseCode')?.invalid && courseForm.get('courseCode')?.touched"
+                    />
+                    <div
+                      *ngIf="courseForm.get('courseCode')?.invalid && courseForm.get('courseCode')?.touched"
+                      class="text-danger"
+                    >
+                      <small *ngIf="courseForm.get('courseCode')?.errors?.['required']">
+                        Course Code is required
+                      </small>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="courseName">Course Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="courseName"
+                      formControlName="courseName"
+                      placeholder="Enter Course Name"
+                      [class.is-invalid]="courseForm.get('courseName')?.invalid && courseForm.get('courseName')?.touched"
+                    />
+                    <div
+                      *ngIf="courseForm.get('courseName')?.invalid && courseForm.get('courseName')?.touched"
+                      class="text-danger"
+                    >
+                      <small *ngIf="courseForm.get('courseName')?.errors?.['required']">
+                        Course Name is required
+                      </small>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="courseUnit">Course Unit</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="courseUnit"
+                      formControlName="courseUnit"
+                      placeholder="Enter Course Unit"
+                      [class.is-invalid]="courseForm.get('courseUnit')?.invalid && courseForm.get('courseUnit')?.touched"
+                    />
+                    <div
+                      *ngIf="courseForm.get('courseUnit')?.invalid && courseForm.get('courseUnit')?.touched"
+                      class="text-danger"
+                    >
+                      <small *ngIf="courseForm.get('courseUnit')?.errors?.['required']">
+                        Course Unit is required
+                      </small>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="noofSeats">Seat Limit</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="noofSeats"
+                      formControlName="noofSeats"
+                      placeholder="Enter Seat Limit"
+                      min="1"
+                      [class.is-invalid]="courseForm.get('noofSeats')?.invalid && courseForm.get('noofSeats')?.touched"
+                    />
+                    <div
+                      *ngIf="courseForm.get('noofSeats')?.invalid && courseForm.get('noofSeats')?.touched"
+                      class="text-danger"
+                    >
+                      <small *ngIf="courseForm.get('noofSeats')?.errors?.['required']">
+                        Seat Limit is required
+                      </small>
+                      <small *ngIf="courseForm.get('noofSeats')?.errors?.['min']">
+                        Seat Limit must be at least 1
+                      </small>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <button
+                      type="submit"
+                      class="btn btn-primary"
+                      [disabled]="loading() || courseForm.invalid"
+                    >
+                      Update Course
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-default"
+                      (click)="onCancel()"
+                      [disabled]="loading()"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

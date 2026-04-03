@@ -1,0 +1,120 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">My Profile</h2>
+        
+        <div class="panel panel-default">
+          <div class="panel-heading">Profile Details</div>
+          <div class="panel-body">
+            
+            <div *ngIf="loading()" class="text-center">
+              <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+            </div>
+
+            <div *ngIf="error()" class="alert alert-danger alert-dismissible fade in" role="alert">
+              <button type="button" class="close" (click)="error.set(null)" aria-label="Close">
+                <span aria-hidden="true">×</span>
+              </button>
+              {{ error() }}
+            </div>
+
+            <div *ngIf="success()" class="alert alert-success alert-dismissible fade in" role="alert">
+              <button type="button" class="close" (click)="success.set(null)" aria-label="Close">
+                <span aria-hidden="true">×</span>
+              </button>
+              {{ success() }}
+            </div>
+
+            <form [formGroup]="profileForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+              <div class="form-group">
+                <label for="regno">Registration Number</label>
+                <input type="text" class="form-control" id="regno" [value]="studentRegno()" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <label for="studentname">Student Name <span class="text-danger">*</span></label>
+                <input 
+                  type="text" 
+                  class="form-control" 
+                  id="studentname" 
+                  formControlName="studentname"
+                  placeholder="Enter student name"
+                  [class.is-invalid]="profileForm.get('studentname')?.invalid && profileForm.get('studentname')?.touched">
+                <div *ngIf="profileForm.get('studentname')?.invalid && profileForm.get('studentname')?.touched" class="text-danger">
+                  {{ getFieldError('studentname') }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="session">Session</label>
+                <input type="text" class="form-control" id="session" [value]="student()?.session || ''" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" class="form-control" id="department" [value]="student()?.department || ''" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <label for="semester">Semester</label>
+                <input type="text" class="form-control" id="semester" [value]="student()?.semester || ''" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <label for="cgpa">CGPA <span class="text-danger">*</span></label>
+                <input 
+                  type="number" 
+                  step="0.01"
+                  class="form-control" 
+                  id="cgpa" 
+                  formControlName="cgpa"
+                  placeholder="Enter CGPA (0-10)"
+                  [class.is-invalid]="profileForm.get('cgpa')?.invalid && profileForm.get('cgpa')?.touched">
+                <div *ngIf="profileForm.get('cgpa')?.invalid && profileForm.get('cgpa')?.touched" class="text-danger">
+                  {{ getFieldError('cgpa') }}
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="photo">Student Photo</label>
+                <div *ngIf="photoPreview()" class="mb-3">
+                  <img [src]="photoPreview()" alt="Student Photo" class="img-thumbnail" style="max-width: 200px; max-height: 200px;">
+                </div>
+                <input 
+                  type="file" 
+                  class="form-control" 
+                  id="photo" 
+                  accept="image/*"
+                  (change)="onFileSelected($event)">
+                <small class="form-text text-muted">Upload a new photo to update (JPG, PNG, GIF)</small>
+              </div>
+
+              <div class="form-group">
+                <label for="regdate">Registration Date</label>
+                <input type="text" class="form-control" id="regdate" [value]="student()?.creationdate || ''" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <label for="upddate">Last Update Date</label>
+                <input type="text" class="form-control" id="upddate" [value]="student()?.updationDate || 'Not updated yet'" readonly disabled>
+              </div>
+
+              <div class="form-group">
+                <button type="submit" class="btn btn-primary" [disabled]="loading() || profileForm.invalid">
+                  <span *ngIf="loading()" class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                  Update Profile
+                </button>
+                <button type="button" class="btn btn-default" routerLink="/dashboard" [disabled]="loading()">
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

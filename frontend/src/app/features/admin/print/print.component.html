@@ -1,0 +1,109 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">Course Enrollment Report</h2>
+
+        <div *ngIf="loading()" class="text-center">
+          <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </div>
+
+        <div *ngIf="error()" class="alert alert-danger" role="alert">
+          {{ error() }}
+        </div>
+
+        <div *ngIf="!loading() && !error()" class="panel panel-default">
+          <div class="panel-heading">Enrollment Details</div>
+          <div class="panel-body">
+            <div class="row" *ngIf="courseInfo()">
+              <div class="col-md-12">
+                <h4>Course Information</h4>
+                <table class="table table-bordered">
+                  <tbody>
+                    <tr>
+                      <th width="30%">Course Code</th>
+                      <td>{{ courseInfo()?.courseCode }}</td>
+                    </tr>
+                    <tr>
+                      <th>Course Name</th>
+                      <td>{{ courseInfo()?.courseName }}</td>
+                    </tr>
+                    <tr>
+                      <th>Course Unit</th>
+                      <td>{{ courseInfo()?.courseUnit }}</td>
+                    </tr>
+                    <tr>
+                      <th>Total Seats</th>
+                      <td>{{ courseInfo()?.noofSeats }}</td>
+                    </tr>
+                    <tr>
+                      <th>Enrolled Students</th>
+                      <td>{{ enrollments().length }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 20px;">
+              <div class="col-md-12">
+                <h4>Enrolled Students</h4>
+                <div *ngIf="enrollments().length === 0" class="alert alert-info">
+                  No students enrolled in this course yet.
+                </div>
+                <table *ngIf="enrollments().length > 0" class="table table-striped table-bordered table-hover" id="dataTables-example">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Student Reg No</th>
+                      <th>Student Name</th>
+                      <th>Department</th>
+                      <th>Level</th>
+                      <th>Semester</th>
+                      <th>Session</th>
+                      <th>Enrollment Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let enrollment of enrollments(); let i = index">
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ enrollment.studentRegno }}</td>
+                      <td>{{ enrollment.student?.studentName || 'N/A' }}</td>
+                      <td>{{ enrollment.department?.departmentName || 'N/A' }}</td>
+                      <td>{{ enrollment.level?.levelName || 'N/A' }}</td>
+                      <td>{{ enrollment.semester?.semesterName || 'N/A' }}</td>
+                      <td>{{ enrollment.session?.sessionName || 'N/A' }}</td>
+                      <td>{{ enrollment.enrollDate ? (enrollment.enrollDate | date: 'short') : 'N/A' }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="row" style="margin-top: 20px;">
+              <div class="col-md-12">
+                <button type="button" class="btn btn-primary" (click)="printPage()" style="margin-right: 10px;">
+                  <i class="fa fa-print"></i> Print Report
+                </button>
+                <button type="button" class="btn btn-default" (click)="goBack()">
+                  <i class="fa fa-arrow-left"></i> Back to Enrollment History
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style media="print">
+  .btn, .page-title {
+    display: none;
+  }
+  .panel {
+    border: none;
+  }
+</style>

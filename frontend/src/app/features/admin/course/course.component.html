@@ -1,0 +1,175 @@
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-12">
+      <h4 class="page-title">Course Management</h4>
+      
+      @if (loading()) {
+        <div class="text-center">
+          <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </div>
+      }
+
+      @if (error()) {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+          <strong>Error!</strong> {{ error() }}
+          <button type="button" class="close" (click)="error.set(null)" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      }
+
+      @if (successMessage()) {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+          <strong>Success!</strong> {{ successMessage() }}
+          <button type="button" class="close" (click)="successMessage.set(null)" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      }
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">Add New Course</div>
+            <div class="panel-body">
+              <form [formGroup]="courseForm" (ngSubmit)="onSubmit()" class="form-horizontal">
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Course Code <span class="text-danger">*</span></label>
+                  <div class="col-sm-10">
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      formControlName="coursecode"
+                      placeholder="Enter course code"
+                      [class.is-invalid]="courseForm.get('coursecode')?.invalid && courseForm.get('coursecode')?.touched">
+                    @if (courseForm.get('coursecode')?.invalid && courseForm.get('coursecode')?.touched) {
+                      <div class="text-danger small mt-1">
+                        {{ getFieldError('coursecode') }}
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Course Name <span class="text-danger">*</span></label>
+                  <div class="col-sm-10">
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      formControlName="coursename"
+                      placeholder="Enter course name"
+                      [class.is-invalid]="courseForm.get('coursename')?.invalid && courseForm.get('coursename')?.touched">
+                    @if (courseForm.get('coursename')?.invalid && courseForm.get('coursename')?.touched) {
+                      <div class="text-danger small mt-1">
+                        {{ getFieldError('coursename') }}
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Course Unit <span class="text-danger">*</span></label>
+                  <div class="col-sm-10">
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      formControlName="courseunit"
+                      placeholder="Enter course unit"
+                      [class.is-invalid]="courseForm.get('courseunit')?.invalid && courseForm.get('courseunit')?.touched">
+                    @if (courseForm.get('courseunit')?.invalid && courseForm.get('courseunit')?.touched) {
+                      <div class="text-danger small mt-1">
+                        {{ getFieldError('courseunit') }}
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="col-sm-2 control-label">Seat Limit <span class="text-danger">*</span></label>
+                  <div class="col-sm-10">
+                    <input 
+                      type="number" 
+                      class="form-control" 
+                      formControlName="seatlimit"
+                      placeholder="Enter seat limit"
+                      min="1"
+                      [class.is-invalid]="courseForm.get('seatlimit')?.invalid && courseForm.get('seatlimit')?.touched">
+                    @if (courseForm.get('seatlimit')?.invalid && courseForm.get('seatlimit')?.touched) {
+                      <div class="text-danger small mt-1">
+                        {{ getFieldError('seatlimit') }}
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                      @if (loading()) {
+                        <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
+                      }
+                      Add Course
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">Manage Courses</div>
+            <div class="panel-body">
+              <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Course Code</th>
+                      <th>Course Name</th>
+                      <th>Course Unit</th>
+                      <th>Seat Limit</th>
+                      <th>Creation Date</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @if (courses().length === 0 && !loading()) {
+                      <tr>
+                        <td colspan="7" class="text-center">No courses found</td>
+                      </tr>
+                    }
+                    @for (course of courses(); track course.id) {
+                      <tr>
+                        <td>{{ course.id }}</td>
+                        <td>{{ course.courseCode }}</td>
+                        <td>{{ course.courseName }}</td>
+                        <td>{{ course.courseUnit }}</td>
+                        <td>{{ course.noofSeats }}</td>
+                        <td>{{ course.creationDate | date:'short' }}</td>
+                        <td>
+                          <button 
+                            type="button" 
+                            class="btn btn-danger btn-sm"
+                            (click)="deleteCourse(course.id)"
+                            [disabled]="loading()">
+                            <i class="fa fa-trash"></i> Delete
+                          </button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

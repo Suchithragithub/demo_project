@@ -1,0 +1,65 @@
+<div id="wrapper">
+  <div class="content-page">
+    <div class="content">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="page-title-box">
+              <h4 class="page-title">Admin Logout</h4>
+              <ol class="breadcrumb p-0 m-0">
+                <li>
+                  <a [routerLink]="['/admin/dashboard']">Admin</a>
+                </li>
+                <li class="active">
+                  Logout
+                </li>
+              </ol>
+              <div class="clearfix"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card-box">
+              <div class="text-center">
+                <div *ngIf="loading()" class="m-t-20 m-b-20">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="sr-only">Logging out...</span>
+                  </div>
+                  <p class="m-t-10">Logging out, please wait...</p>
+                </div>
+
+                <div *ngIf="!loading() && logoutMessage()" class="m-t-20 m-b-20">
+                  <div class="alert alert-success" role="alert">
+                    <i class="fa fa-check-circle"></i> {{ logoutMessage() }}
+                  </div>
+                  <p class="text-muted">Redirecting to login page...</p>
+                </div>
+
+                <div *ngIf="error()" class="m-t-20 m-b-20">
+                  <div class="alert alert-danger" role="alert">
+                    <i class="fa fa-exclamation-triangle"></i> {{ error() }}
+                  </div>
+                  <button type="button" class="btn btn-primary" (click)="redirectToLogin()">
+                    Go to Login Page
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer text-right">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            {{ new Date().getFullYear() }} © Course Enrollment Management System
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>

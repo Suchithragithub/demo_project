@@ -1,0 +1,169 @@
+<div class="content-wrapper">
+  <div class="container">
+    <div class="row pad-botm">
+      <div class="col-md-12">
+        <h4 class="header-line">Course Enrollment</h4>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-10 col-sm-12 col-xs-12 col-md-offset-1">
+        <div class="panel panel-info">
+          <div class="panel-heading">
+            Enroll for Course
+          </div>
+          <div class="panel-body">
+            <div *ngIf="loading()" class="text-center">
+              <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+            </div>
+
+            <div *ngIf="error()" class="alert alert-danger alert-dismissible" role="alert">
+              <button type="button" class="close" (click)="error.set(null)">
+                <span aria-hidden="true">&times;</span>
+              </button>
+              {{ error() }}
+            </div>
+
+            <div *ngIf="success()" class="alert alert-success alert-dismissible" role="alert">
+              <button type="button" class="close" (click)="success.set(null)">
+                <span aria-hidden="true">&times;</span>
+              </button>
+              {{ success() }}
+            </div>
+
+            <div *ngIf="availabilityMessage()" [class]="availabilityChecked() ? 'alert alert-success' : 'alert alert-warning'" role="alert">
+              {{ availabilityMessage() }}
+            </div>
+
+            <form [formGroup]="enrollForm" (ngSubmit)="onSubmit()">
+              <div class="form-group">
+                <label>Student Registration No <span style="color:red;">*</span></label>
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="studentregno"
+                  placeholder="Enter Registration Number"
+                  (blur)="onRegnoBlur()"
+                  required
+                />
+                <span class="help-block" *ngIf="getFieldError('studentregno')" style="color:red;">
+                  {{ getFieldError('studentregno') }}
+                </span>
+              </div>
+
+              <div class="form-group" *ngIf="student()">
+                <label>Student Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [value]="student()?.studentName || ''"
+                  readonly
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Pincode <span style="color:red;">*</span></label>
+                <input
+                  type="password"
+                  class="form-control"
+                  formControlName="Pincode"
+                  placeholder="Enter Pincode"
+                  required
+                />
+                <span class="help-block" *ngIf="getFieldError('Pincode')" style="color:red;">
+                  {{ getFieldError('Pincode') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label>Session <span style="color:red;">*</span></label>
+                <select class="form-control" formControlName="session" required>
+                  <option value="">Select Session</option>
+                  <option *ngFor="let session of sessions()" [value]="session.id">
+                    {{ session.sessionName }}
+                  </option>
+                </select>
+                <span class="help-block" *ngIf="getFieldError('session')" style="color:red;">
+                  {{ getFieldError('session') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label>Department <span style="color:red;">*</span></label>
+                <select class="form-control" formControlName="department" required>
+                  <option value="">Select Department</option>
+                  <option *ngFor="let dept of departments()" [value]="dept.id">
+                    {{ dept.departmentName }}
+                  </option>
+                </select>
+                <span class="help-block" *ngIf="getFieldError('department')" style="color:red;">
+                  {{ getFieldError('department') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label>Level <span style="color:red;">*</span></label>
+                <select class="form-control" formControlName="level" required>
+                  <option value="">Select Level</option>
+                  <option *ngFor="let level of levels()" [value]="level.id">
+                    {{ level.levelName }}
+                  </option>
+                </select>
+                <span class="help-block" *ngIf="getFieldError('level')" style="color:red;">
+                  {{ getFieldError('level') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label>Semester <span style="color:red;">*</span></label>
+                <select class="form-control" formControlName="sem" required>
+                  <option value="">Select Semester</option>
+                  <option *ngFor="let semester of semesters()" [value]="semester.id">
+                    {{ semester.semesterName }}
+                  </option>
+                </select>
+                <span class="help-block" *ngIf="getFieldError('sem')" style="color:red;">
+                  {{ getFieldError('sem') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <label>Course <span style="color:red;">*</span></label>
+                <select class="form-control" formControlName="course" required>
+                  <option value="">Select Course</option>
+                  <option *ngFor="let course of courses()" [value]="course.id">
+                    {{ course.courseCode }} - {{ course.courseName }}
+                  </option>
+                </select>
+                <span class="help-block" *ngIf="getFieldError('course')" style="color:red;">
+                  {{ getFieldError('course') }}
+                </span>
+              </div>
+
+              <div class="form-group">
+                <button
+                  type="button"
+                  class="btn btn-info"
+                  (click)="checkAvailability()"
+                  [disabled]="loading()"
+                >
+                  Check Availability
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  [disabled]="loading() || !availabilityChecked()"
+                  style="margin-left: 10px;"
+                >
+                  Enroll
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

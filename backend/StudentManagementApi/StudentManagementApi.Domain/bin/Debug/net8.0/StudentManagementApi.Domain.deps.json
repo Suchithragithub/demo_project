@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "StudentManagementApi.Domain/1.0.0": {
+        "runtime": {
+          "StudentManagementApi.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "StudentManagementApi.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

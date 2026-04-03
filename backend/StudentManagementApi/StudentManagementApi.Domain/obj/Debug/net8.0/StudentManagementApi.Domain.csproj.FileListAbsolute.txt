@@ -1,0 +1,11 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\bin\Debug\net8.0\StudentManagementApi.Domain.deps.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\bin\Debug\net8.0\StudentManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\bin\Debug\net8.0\StudentManagementApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\refint\StudentManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\StudentManagementApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Domain\obj\Debug\net8.0\ref\StudentManagementApi.Domain.dll

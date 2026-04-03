@@ -1,0 +1,125 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">Edit Student Profile</h2>
+        
+        <div class="panel panel-default">
+          <div class="panel-heading">Student Profile Information</div>
+          <div class="panel-body">
+            
+            <div *ngIf="loading()" class="text-center">
+              <div class="spinner-border" role="status">
+                <span class="sr-only">Loading...</span>
+              </div>
+            </div>
+
+            <div *ngIf="error()" class="alert alert-danger alert-dismissible fade in" role="alert">
+              <button type="button" class="close" (click)="error.set(null)" aria-label="Close">
+                <span aria-hidden="true">×</span>
+              </button>
+              {{ error() }}
+            </div>
+
+            <div *ngIf="success()" class="alert alert-success alert-dismissible fade in" role="alert">
+              <button type="button" class="close" (click)="success.set(null)" aria-label="Close">
+                <span aria-hidden="true">×</span>
+              </button>
+              {{ success() }}
+            </div>
+
+            <form [formGroup]="editForm" (ngSubmit)="onSubmit()" *ngIf="!loading()" class="form-horizontal">
+              
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Registration Number</label>
+                <div class="col-sm-10">
+                  <input type="text" class="form-control" [value]="regno" readonly>
+                </div>
+              </div>
+
+              <div class="form-group" [class.has-error]="editForm.get('studentname')?.invalid && editForm.get('studentname')?.touched">
+                <label class="col-sm-2 control-label">Student Name <span style="color:red">*</span></label>
+                <div class="col-sm-10">
+                  <input type="text" 
+                         class="form-control" 
+                         formControlName="studentname" 
+                         placeholder="Enter student name"
+                         required>
+                  <span class="help-block" 
+                        *ngIf="editForm.get('studentname')?.invalid && editForm.get('studentname')?.touched">
+                    Student name is required
+                  </span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Current Photo</label>
+                <div class="col-sm-10">
+                  <img *ngIf="previewUrl" 
+                       [src]="previewUrl" 
+                       alt="Student Photo" 
+                       class="img-thumbnail" 
+                       style="max-width: 200px; max-height: 200px;">
+                  <p *ngIf="!previewUrl" class="form-control-static">No photo uploaded</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="col-sm-2 control-label">Upload New Photo</label>
+                <div class="col-sm-10">
+                  <input type="file" 
+                         class="form-control" 
+                         (change)="onFileSelected($event)"
+                         accept="image/*">
+                  <span class="help-block">Allowed formats: JPG, JPEG, PNG, GIF</span>
+                </div>
+              </div>
+
+              <div class="form-group" [class.has-error]="editForm.get('cgpa')?.invalid && editForm.get('cgpa')?.touched">
+                <label class="col-sm-2 control-label">CGPA <span style="color:red">*</span></label>
+                <div class="col-sm-10">
+                  <input type="number" 
+                         class="form-control" 
+                         formControlName="cgpa" 
+                         placeholder="Enter CGPA (0-10)"
+                         step="0.01"
+                         min="0"
+                         max="10"
+                         required>
+                  <span class="help-block" 
+                        *ngIf="editForm.get('cgpa')?.hasError('required') && editForm.get('cgpa')?.touched">
+                    CGPA is required
+                  </span>
+                  <span class="help-block" 
+                        *ngIf="(editForm.get('cgpa')?.hasError('min') || editForm.get('cgpa')?.hasError('max')) && editForm.get('cgpa')?.touched">
+                    CGPA must be between 0 and 10
+                  </span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                  <button type="submit" 
+                          class="btn btn-primary" 
+                          [disabled]="loading() || editForm.invalid">
+                    <span *ngIf="loading()" class="glyphicon glyphicon-refresh spinning"></span>
+                    Update Profile
+                  </button>
+                  <button type="button" 
+                          class="btn btn-default" 
+                          (click)="cancel()"
+                          [disabled]="loading()"
+                          style="margin-left: 10px;">
+                    Cancel
+                  </button>
+                </div>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

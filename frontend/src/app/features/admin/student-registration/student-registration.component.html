@@ -1,0 +1,125 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">Student Registration</h2>
+        <div class="row">
+          <div class="col-md-10">
+            <div class="panel panel-default">
+              <div class="panel-heading">Student Registration Form</div>
+              <div class="panel-body">
+                @if (error()) {
+                  <div class="alert alert-danger" role="alert">
+                    <button type="button" class="close" (click)="error.set(null)">&times;</button>
+                    {{ error() }}
+                  </div>
+                }
+                @if (success()) {
+                  <div class="alert alert-success" role="alert">
+                    <button type="button" class="close" (click)="success.set(null)">&times;</button>
+                    {{ success() }}
+                    @if (generatedPin()) {
+                      <br><strong>Generated PIN: {{ generatedPin() }}</strong>
+                    }
+                  </div>
+                }
+                @if (loading()) {
+                  <div class="text-center">
+                    <div class="spinner-border" role="status">
+                      <span class="sr-only">Loading...</span>
+                    </div>
+                  </div>
+                }
+                <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="form-horizontal">
+                  <div class="form-group">
+                    <label class="col-sm-4 control-label">Student Name <span style="color:red">*</span></label>
+                    <div class="col-sm-8">
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        formControlName="studentname" 
+                        placeholder="Enter Student Name"
+                        [class.is-invalid]="registrationForm.get('studentname')?.invalid && registrationForm.get('studentname')?.touched">
+                      @if (registrationForm.get('studentname')?.invalid && registrationForm.get('studentname')?.touched) {
+                        <span class="help-block" style="color:red">Student name is required</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="col-sm-4 control-label">Student Reg No <span style="color:red">*</span></label>
+                    <div class="col-sm-8">
+                      <input 
+                        type="text" 
+                        class="form-control" 
+                        formControlName="studentregno" 
+                        placeholder="Enter Student Registration Number"
+                        (blur)="checkRegnoAvailability()"
+                        [class.is-invalid]="registrationForm.get('studentregno')?.invalid && registrationForm.get('studentregno')?.touched">
+                      @if (regnoChecking()) {
+                        <span class="help-block" style="color:blue">Checking availability...</span>
+                      }
+                      @if (regnoAvailable() === true && !regnoChecking()) {
+                        <span class="help-block" style="color:green">Registration number is available</span>
+                      }
+                      @if (regnoAvailable() === false && !regnoChecking()) {
+                        <span class="help-block" style="color:red">Registration number already exists</span>
+                      }
+                      @if (registrationForm.get('studentregno')?.invalid && registrationForm.get('studentregno')?.touched) {
+                        <span class="help-block" style="color:red">Student registration number is required</span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="col-sm-4 control-label">Password <span style="color:red">*</span></label>
+                    <div class="col-sm-8">
+                      <input 
+                        type="password" 
+                        class="form-control" 
+                        formControlName="password" 
+                        placeholder="Enter Password"
+                        [class.is-invalid]="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched">
+                      @if (registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched) {
+                        <span class="help-block" style="color:red">
+                          @if (registrationForm.get('password')?.errors?.['required']) {
+                            Password is required
+                          }
+                          @if (registrationForm.get('password')?.errors?.['minlength']) {
+                            Password must be at least 6 characters
+                          }
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="col-sm-8 col-sm-offset-4">
+                      <button 
+                        type="submit" 
+                        class="btn btn-primary" 
+                        [disabled]="loading() || regnoChecking() || regnoAvailable() === false">
+                        @if (loading()) {
+                          Registering...
+                        } @else {
+                          Register Student
+                        }
+                      </button>
+                      <button 
+                        type="button" 
+                        class="btn btn-default" 
+                        (click)="resetForm()"
+                        [disabled]="loading()">
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

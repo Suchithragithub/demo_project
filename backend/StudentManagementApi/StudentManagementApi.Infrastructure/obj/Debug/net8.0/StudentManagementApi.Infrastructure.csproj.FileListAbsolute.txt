@@ -1,0 +1,5 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Infrastructure\obj\Debug\net8.0\StudentManagementApi.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Infrastructure\obj\Debug\net8.0\StudentManagementApi.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Infrastructure\obj\Debug\net8.0\StudentManagementApi.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Infrastructure\obj\Debug\net8.0\StudentManagementApi.Infrastructure.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\StudentManagementApi\StudentManagementApi.Infrastructure\obj\Debug\net8.0\StudentManagementApi.Infrastructure.csproj.CoreCompileInputs.cache

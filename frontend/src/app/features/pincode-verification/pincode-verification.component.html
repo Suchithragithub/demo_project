@@ -1,0 +1,77 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">PIN Code Verification</h2>
+        <div class="row">
+          <div class="col-md-6 col-md-offset-3">
+            <div class="panel panel-default">
+              <div class="panel-heading">Verify Your PIN</div>
+              <div class="panel-body">
+                <div *ngIf="error()" class="alert alert-danger" role="alert">
+                  <button type="button" class="close" (click)="error.set(null)">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                  {{ error() }}
+                </div>
+
+                <div *ngIf="success()" class="alert alert-success" role="alert">
+                  <button type="button" class="close" (click)="success.set(null)">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                  {{ success() }}
+                </div>
+
+                <div *ngIf="loading()" class="text-center">
+                  <div class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                  </div>
+                  <p>Verifying PIN...</p>
+                </div>
+
+                <form [formGroup]="pincodeForm" (ngSubmit)="onSubmit()" *ngIf="!loading()">
+                  <div class="form-group">
+                    <label for="pincode">Enter Your PIN Code</label>
+                    <input 
+                      type="password" 
+                      class="form-control" 
+                      id="pincode" 
+                      formControlName="pincode"
+                      placeholder="Enter your PIN code"
+                      [class.is-invalid]="pincodeForm.get('pincode')?.invalid && pincodeForm.get('pincode')?.touched"
+                    >
+                    <span 
+                      class="help-block" 
+                      *ngIf="pincodeForm.get('pincode')?.invalid && pincodeForm.get('pincode')?.touched"
+                      style="color: #a94442;"
+                    >
+                      {{ getFieldError('pincode') }}
+                    </span>
+                  </div>
+
+                  <div class="form-group">
+                    <button 
+                      type="submit" 
+                      class="btn btn-primary btn-block"
+                      [disabled]="pincodeForm.invalid || loading()"
+                    >
+                      Verify PIN
+                    </button>
+                  </div>
+
+                  <div class="form-group text-center">
+                    <a routerLink="/my-profile" class="btn btn-link">Back to Profile</a>
+                  </div>
+                </form>
+
+                <div class="alert alert-info" role="alert">
+                  <strong>Note:</strong> You must verify your PIN code before enrolling in courses. If you have forgotten your PIN, please contact the administrator.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

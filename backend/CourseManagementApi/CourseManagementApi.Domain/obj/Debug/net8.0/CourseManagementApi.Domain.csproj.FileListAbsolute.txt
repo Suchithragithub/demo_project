@@ -1,0 +1,11 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\bin\Debug\net8.0\CourseManagementApi.Domain.deps.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\bin\Debug\net8.0\CourseManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\bin\Debug\net8.0\CourseManagementApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\refint\CourseManagementApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\CourseManagementApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Domain\obj\Debug\net8.0\ref\CourseManagementApi.Domain.dll

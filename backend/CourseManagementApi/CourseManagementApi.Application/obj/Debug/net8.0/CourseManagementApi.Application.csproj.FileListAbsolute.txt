@@ -1,0 +1,5 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Application\obj\Debug\net8.0\CourseManagementApi.Application.csproj.AssemblyReference.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Application\obj\Debug\net8.0\CourseManagementApi.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Application\obj\Debug\net8.0\CourseManagementApi.Application.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Application\obj\Debug\net8.0\CourseManagementApi.Application.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\CourseManagementApi\CourseManagementApi.Application\obj\Debug\net8.0\CourseManagementApi.Application.csproj.CoreCompileInputs.cache

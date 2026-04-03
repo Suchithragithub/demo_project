@@ -1,0 +1,111 @@
+<div class="content-wrapper">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <h2 class="page-title">Manage Level</h2>
+        
+        <div *ngIf="loading()" class="text-center">
+          <div class="spinner-border" role="status">
+            <span class="sr-only">Loading...</span>
+          </div>
+        </div>
+
+        <div *ngIf="error()" class="alert alert-danger alert-dismissible fade show" role="alert">
+          {{ error() }}
+          <button type="button" class="close" (click)="error.set(null)" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div *ngIf="successMessage()" class="alert alert-success alert-dismissible fade show" role="alert">
+          {{ successMessage() }}
+          <button type="button" class="close" (click)="successMessage.set(null)" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="panel panel-default">
+              <div class="panel-heading">Add Level</div>
+              <div class="panel-body">
+                <form [formGroup]="levelForm" (ngSubmit)="onSubmit()" class="form-horizontal">
+                  <div class="form-group">
+                    <label class="col-sm-2 control-label">Level<span style="color:red">*</span></label>
+                    <div class="col-sm-4">
+                      <input 
+                        type="text" 
+                        formControlName="level" 
+                        class="form-control" 
+                        placeholder="Enter Level"
+                        [class.is-invalid]="levelForm.get('level')?.invalid && levelForm.get('level')?.touched"
+                      >
+                      <div *ngIf="levelForm.get('level')?.invalid && levelForm.get('level')?.touched" class="text-danger">
+                        <small *ngIf="levelForm.get('level')?.errors?.['required']">Level is required</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <div class="col-sm-8 col-sm-offset-2">
+                      <button 
+                        type="submit" 
+                        class="btn btn-primary" 
+                        [disabled]="loading()"
+                      >
+                        <span *ngIf="loading()" class="spinner-border spinner-border-sm mr-1"></span>
+                        Submit
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="panel panel-default">
+              <div class="panel-heading">Level List</div>
+              <div class="panel-body">
+                <div class="table-responsive">
+                  <table class="table table-striped table-bordered table-hover" id="dataTables-example">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Level</th>
+                        <th>Creation Date</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngIf="levels().length === 0 && !loading()">
+                        <td colspan="4" class="text-center">No levels found</td>
+                      </tr>
+                      <tr *ngFor="let level of levels(); let i = index">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ level.levelName }}</td>
+                        <td>{{ level.creationDate | date:'medium' }}</td>
+                        <td>
+                          <button 
+                            type="button" 
+                            class="btn btn-danger btn-xs"
+                            (click)="deleteLevel(level.id)"
+                            [disabled]="loading()"
+                          >
+                            <i class="fa fa-trash-o"></i> Delete
+                          </button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
