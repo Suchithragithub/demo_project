@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
-using StudentManagementApi.Infrastructure.Extensions;
+using StudentManagementApi.Presentation.Extensions;
 using StudentManagementApi.Presentation.Middleware;
 using System.Security.Claims;
 using System.Text;

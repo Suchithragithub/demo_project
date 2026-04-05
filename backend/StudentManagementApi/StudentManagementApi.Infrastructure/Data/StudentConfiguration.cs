@@ -76,7 +76,7 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
             .HasColumnType("decimal(10,2)");
 
         // CreationDate configuration
-        builder.Property(s => s.CreationDate)
+        builder.Property(s => s.Creationdate)
             .HasColumnName("creationdate")
             .HasColumnType("timestamp")
             .HasDefaultValueSql("current_timestamp()");

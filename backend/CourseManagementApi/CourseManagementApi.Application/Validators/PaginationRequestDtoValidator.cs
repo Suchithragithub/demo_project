@@ -3,10 +3,6 @@ using CourseManagementApi.Application.DTOs.Common;
 
 namespace CourseManagementApi.Application.Validators;
 
-/// <summary>
-/// Validator for PaginationRequestDto to ensure valid pagination parameters.
-/// Enforces positive page numbers, reasonable page sizes, and optional search term constraints.
-/// </summary>
 public class PaginationRequestDtoValidator : AbstractValidator<PaginationRequestDto>
 {
     private const int MinPageNumber = 1;
@@ -24,30 +20,25 @@ public class PaginationRequestDtoValidator : AbstractValidator<PaginationRequest
             .GreaterThanOrEqualTo(MinPageSize)
             .WithMessage($"Page size must be at least {MinPageSize}.")
             .LessThanOrEqualTo(MaxPageSize)
-            .WithMessage($"Page size cannot exceed {MaxPageSize} to prevent performance issues.");
+            .WithMessage($"Page size cannot exceed {MaxPageSize}.");
 
         When(x => !string.IsNullOrWhiteSpace(x.SearchTerm), () =>
         {
-            RuleFor(x => x.SearchTerm)
+            RuleFor(x => x.SearchTerm!)
                 .MaximumLength(MaxSearchTermLength)
                 .WithMessage($"Search term cannot exceed {MaxSearchTermLength} characters.");
         });
 
         When(x => !string.IsNullOrWhiteSpace(x.SortBy), () =>
         {
-            RuleFor(x => x.SortBy)
+            RuleFor(x => x.SortBy!)
                 .MaximumLength(50)
                 .WithMessage("Sort field name cannot exceed 50 characters.")
                 .Matches("^[a-zA-Z0-9_]+$")
                 .WithMessage("Sort field name can only contain alphanumeric characters and underscores.");
         });
 
-        When(x => !string.IsNullOrWhiteSpace(x.SortOrder), () =>
-        {
-            RuleFor(x => x.SortOrder)
-                .Must(order => order.Equals("asc", StringComparison.OrdinalIgnoreCase) || 
-                              order.Equals("desc", StringComparison.OrdinalIgnoreCase))
-                .WithMessage("Sort order must be either 'asc' or 'desc'.");
-        });
+        // SortAscending is boolean, so no string validation needed
+        // We can add a simple rule if desired, but it's not required
     }
 }

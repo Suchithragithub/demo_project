@@ -68,10 +68,10 @@ namespace CourseManagementApi.Application.Services
             {
                 _logger.LogInformation("Attempting to delete course with ID: {CourseId}", courseId);
 
-                // Check for dependent records in courseenrolls
+                // Check for dependent enrollments using CourseId (assuming the FK is CourseId)
                 var hasDependentEnrollments = await _context.Set<CourseEnroll>()
                     .AsNoTracking()
-                    .AnyAsync(ce => ce.Course == courseId.ToString());
+                    .AnyAsync(ce => ce.CourseId == courseId);   // Fixed: Use CourseId instead of ce.Course == string
 
                 if (hasDependentEnrollments)
                 {

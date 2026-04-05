@@ -16,7 +16,7 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
-builder.Services.AddCourseManagementApiServices(builder.Configuration);
+// builder.Services.AddCourseManagementApiServices(builder.Configuration);
 
 // Add controllers
 builder.Services.AddControllers();

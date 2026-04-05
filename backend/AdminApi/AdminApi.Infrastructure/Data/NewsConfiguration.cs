@@ -28,12 +28,12 @@ public class NewsConfiguration : IEntityTypeConfiguration<News>
             .HasColumnType("int(11)")
             .IsRequired();
 
-        builder.Property(n => n.Title)
+        builder.Property(n => n.Newstitle)
             .HasColumnName("newstitle")
             .HasMaxLength(255)
             .HasColumnType("varchar(255)");
 
-        builder.Property(n => n.Description)
+        builder.Property(n => n.NewsDescription)
             .HasColumnName("newsDescription")
             .HasColumnType("mediumtext");
 

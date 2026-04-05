@@ -1,0 +1,12 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\bin\Debug\net9.0\AdminApi.Domain.deps.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\bin\Debug\net9.0\AdminApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\bin\Debug\net9.0\AdminApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.sourcelink.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\refint\AdminApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\AdminApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AdminApi\AdminApi.Domain\obj\Debug\net9.0\ref\AdminApi.Domain.dll

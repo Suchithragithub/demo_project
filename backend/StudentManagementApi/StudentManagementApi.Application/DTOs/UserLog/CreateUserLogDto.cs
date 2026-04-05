@@ -8,18 +8,11 @@ namespace StudentManagementApi.Application.DTOs.UserLog;
 public record CreateUserLogDto
 {
     /// <summary>
-    /// User ID (student ID)
+    /// Student's registration number
     /// </summary>
-    [Required]
-    public int UserId { get; init; }
-
-    /// <summary>
-    /// User's email address
-    /// </summary>
-    [Required(ErrorMessage = "Email is required")]
-    [EmailAddress(ErrorMessage = "Invalid email format")]
-    [MaxLength(100)]
-    public string UserEmail { get; init; } = string.Empty;
+    [Required(ErrorMessage = "Registration number is required")]
+    [MaxLength(50)]
+    public string StudentRegno { get; init; } = string.Empty;
 
     /// <summary>
     /// IP address from which the user is logging in
@@ -27,4 +20,10 @@ public record CreateUserLogDto
     [Required(ErrorMessage = "IP address is required")]
     [MaxLength(50)]
     public string UserIp { get; init; } = string.Empty;
+
+    /// <summary>
+    /// Login status code (e.g. 1 = success, 0 = failure)
+    /// </summary>
+    [Required]
+    public int Status { get; init; }
 }

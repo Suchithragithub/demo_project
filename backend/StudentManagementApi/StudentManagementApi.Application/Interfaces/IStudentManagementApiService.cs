@@ -1,6 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using StudentManagementApi.Application.Models;
+using StudentManagementApi.Domain.Entities;
 
 namespace StudentManagementApi.Application.Interfaces
 {
@@ -8,8 +9,10 @@ namespace StudentManagementApi.Application.Interfaces
     {
         Task<bool> CheckStudentRegistrationAvailabilityAsync(string regno);
 
-        Task<bool> UpdateStudentProfileAsync(string regid, string studentname, string photo, decimal cgpa);
+        // Single signature — takes nullable photo and cgpa (the more flexible overload)
+        Task<bool> UpdateStudentProfileAsync(string studentRegno, string studentName, string? photo, decimal? cgpa);
 
+        // Single signature — removed the duplicate
         Task<Student?> GetStudentByRegnoAsync(string regid);
 
         Task<bool> DeleteStudentAsync(string studentRegno);
@@ -31,10 +34,6 @@ namespace StudentManagementApi.Application.Interfaces
         Task<UserLog> CreateUserLogAsync(string studentRegno, string userIp, int status);
 
         Task<bool> UpdateUserLogLogoutAsync(string studentRegno, DateTime logoutDate);
-
-        Task<bool> UpdateStudentProfileAsync(string studentRegno, string studentName, string? photo, decimal? cgpa);
-
-        Task<Student?> GetStudentByRegnoAsync(string studentRegno);
 
         Task<IEnumerable<Student>> GetStudentsByPincodeAsync(string pincode);
     }

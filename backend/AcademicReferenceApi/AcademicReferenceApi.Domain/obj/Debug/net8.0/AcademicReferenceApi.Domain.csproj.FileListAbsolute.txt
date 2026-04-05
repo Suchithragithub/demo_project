@@ -9,3 +9,4 @@ C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\Acad
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Domain\obj\Debug\net8.0\refint\AcademicReferenceApi.Domain.dll
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Domain\obj\Debug\net8.0\AcademicReferenceApi.Domain.pdb
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Domain\obj\Debug\net8.0\ref\AcademicReferenceApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Domain\obj\Debug\net8.0\AcademicReferenceApi.Domain.sourcelink.json

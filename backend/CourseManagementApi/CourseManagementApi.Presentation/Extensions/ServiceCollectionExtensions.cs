@@ -2,7 +2,7 @@ using CourseManagementApi.Application.Interfaces;
 using CourseManagementApi.Application.Mappings;
 using CourseManagementApi.Application.Services;
 using CourseManagementApi.Application.Validators;
-using CourseManagementApi.Domain.Interfaces;
+using CourseManagementApi.Domain.Repositories;
 using CourseManagementApi.Infrastructure.Data;
 using CourseManagementApi.Infrastructure.Repositories;
 using FluentValidation;
@@ -38,13 +38,13 @@ public static class ServiceCollectionExtensions
         services.AddScoped<ICourseRepository, CourseRepository>();
 
         // Register services
-        services.AddScoped<ICourseService, CourseService>();
+        services.AddScoped<ICourseManagementApiService, CourseManagementApiService>();
 
         // Register AutoMapper
         services.AddAutoMapper(typeof(CourseManagementApiMappingProfile));
 
         // Register FluentValidation validators
-        services.AddValidatorsFromAssemblyContaining<CourseManagementApiRequestDtoValidator>();
+        // services.AddValidatorsFromAssemblyContaining<CourseManagementApiRequestDtoValidator>();
 
         return services;
     }

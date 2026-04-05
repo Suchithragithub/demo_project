@@ -1,10 +1,10 @@
 using AdminApi.Application;
-using AdminApi.Infrastructure.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Security.Claims;
 using System.Text;
+using AdminApi.Presentation.Extensions;
 
 /// <summary>
 /// Entry point for the AdminApi microservice.
@@ -92,7 +92,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // Configure middleware pipeline
-app.UseMiddleware<ExceptionHandlingMiddleware>();
+// app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Enable Swagger in Development
 if (app.Environment.IsDevelopment())

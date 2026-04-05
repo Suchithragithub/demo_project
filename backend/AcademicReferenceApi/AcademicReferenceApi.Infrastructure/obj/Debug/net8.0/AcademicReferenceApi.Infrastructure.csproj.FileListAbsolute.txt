@@ -15,3 +15,4 @@ C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\Acad
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.pdb
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.genruntimeconfig.cache
 C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\ref\AcademicReferenceApi.Infrastructure.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\AcademicReferenceApi\AcademicReferenceApi.Infrastructure\obj\Debug\net8.0\AcademicReferenceApi.Infrastructure.sourcelink.json

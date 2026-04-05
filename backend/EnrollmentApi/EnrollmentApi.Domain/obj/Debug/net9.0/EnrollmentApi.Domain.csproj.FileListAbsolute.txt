@@ -1,0 +1,12 @@
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\bin\Debug\net9.0\EnrollmentApi.Domain.deps.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\bin\Debug\net9.0\EnrollmentApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\bin\Debug\net9.0\EnrollmentApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.AssemblyInfoInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.AssemblyInfo.cs
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.csproj.CoreCompileInputs.cache
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.sourcelink.json
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\refint\EnrollmentApi.Domain.dll
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\EnrollmentApi.Domain.pdb
+C:\Users\288043\Downloads\GeneratedProject (2)\backend\EnrollmentApi\EnrollmentApi.Domain\obj\Debug\net9.0\ref\EnrollmentApi.Domain.dll

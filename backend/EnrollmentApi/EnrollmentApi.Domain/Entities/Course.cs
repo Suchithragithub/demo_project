@@ -11,7 +11,15 @@ namespace EnrollmentApi.Domain.Entities
         [Column("id")]
         public int Id { get; set; }
 
-        // Navigation Properties
+        [Column("courseName")]
+        public string? CourseName { get; set; }
+
+        [Column("courseCode")]
+        public string? CourseCode { get; set; }
+
+        [Column("courseUnit")]
+        public int? CourseUnit { get; set; }
+
         public virtual ICollection<CourseEnroll>? CourseEnrolls { get; set; }
     }
 }

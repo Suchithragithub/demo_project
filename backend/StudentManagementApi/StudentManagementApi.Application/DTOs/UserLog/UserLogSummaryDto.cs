@@ -13,17 +13,7 @@ public record UserLogSummaryDto
     /// <summary>
     /// Student's registration number
     /// </summary>
-    public string RegNo { get; init; } = string.Empty;
-
-    /// <summary>
-    /// Student's full name
-    /// </summary>
-    public string StudentName { get; init; } = string.Empty;
-
-    /// <summary>
-    /// User's email address
-    /// </summary>
-    public string UserEmail { get; init; } = string.Empty;
+    public string StudentRegno { get; init; } = string.Empty;
 
     /// <summary>
     /// IP address from which the user logged in
@@ -36,17 +26,12 @@ public record UserLogSummaryDto
     public DateTime LoginTime { get; init; }
 
     /// <summary>
-    /// Logout timestamp
+    /// Logout timestamp (null if session still active)
     /// </summary>
-    public DateTime? Logout { get; init; }
-
-    /// <summary>
-    /// Session duration in minutes (if logged out)
-    /// </summary>
-    public int? SessionDurationMinutes { get; init; }
+    public string? Logout { get; init; }
 
     /// <summary>
     /// Indicates if the session is currently active
     /// </summary>
-    public bool IsActive { get; init; }
+    public bool IsActive => Logout == null;
 }

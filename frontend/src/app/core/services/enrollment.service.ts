@@ -44,7 +44,7 @@ export interface EnrollmentHistoryItem extends CourseEnroll {
 }
 
 export interface PrintableEnrollmentDetails {
-  student?: Student;
+  student: Student;
   enrollments?: Array<EnrollmentHistoryItem>;
   course?: Course;
   session?: Session;

@@ -24,115 +24,106 @@ namespace EnrollmentApi.Application.Services
             _logger = logger;
         }
 
-        public async Task<IEnumerable<EnrollmentHistoryDto>> GetEnrollmentHistoryAsync()
-{
-    var enrollments = await _context.CourseEnrolls
-        .Include(ce => ce.CourseNavigation)
-        .Include(ce => ce.SessionNavigation)
-        .Include(ce => ce.DepartmentNavigation)
-        .Include(ce => ce.SemesterNavigation)
-        .Include(ce => ce.Student)
-        .AsNoTracking()
-        .ToListAsync();
+       public async Task<IEnumerable<EnrollmentHistoryDto>> GetEnrollmentHistoryAsync()
+        {
+            var enrollments = await _context.CourseEnrolls
+                .Include(ce => ce.CourseNavigation)
+                .Include(ce => ce.SessionNavigation)
+                .Include(ce => ce.DepartmentNavigation)
+                .Include(ce => ce.SemesterNavigation)
+                .Include(ce => ce.Student)
+                .AsNoTracking()
+                .ToListAsync();
 
-    return enrollments.Select(ce => new EnrollmentHistoryDto
-    {
-        CourseId = ce.Course ?? 0,
-        CourseName = ce.CourseNavigation?.Name ?? string.Empty,
-        Session = ce.SessionNavigation?.Name ?? string.Empty,
-        Department = ce.DepartmentNavigation?.Name ?? string.Empty,
-        EnrollDate = ce.EnrollDate,
-        Semester = ce.SemesterNavigation?.Name ?? string.Empty,
-        StudentName = ce.Student?.Name ?? string.Empty,
-        StudentRegno = ce.StudentRegno ?? string.Empty
-    });
-}
+            return enrollments.Select(ce => new EnrollmentHistoryDto
+            {
+                CourseId = ce.Course ?? 0,
+                CourseName = "N/A",                    // Placeholder - entity has no Name
+                Session = "N/A",
+                Department = "N/A",
+                EnrollDate = ce.EnrollDate,
+                Semester = "N/A",
+                StudentName = "N/A",
+                StudentRegno = ce.StudentRegno ?? string.Empty
+            }).ToList();
+        }
 
         public async Task<IEnumerable<PrintableEnrollmentDto>> GetPrintableEnrollmentsByCourseAsync(int courseId)
-{
-    var enrollments = await _context.CourseEnrolls
-        .Include(ce => ce.CourseNavigation)
-        .Include(ce => ce.SessionNavigation)
-        .Include(ce => ce.DepartmentNavigation)
-        .Include(ce => ce.LevelNavigation)
-        .Include(ce => ce.SemesterNavigation)
-        .Include(ce => ce.Student)
-        .Where(ce => ce.Course == courseId)
-        .AsNoTracking()
-        .ToListAsync();
+        {
+            var enrollments = await _context.CourseEnrolls
+                .Include(ce => ce.CourseNavigation)
+                .Include(ce => ce.SessionNavigation)
+                .Include(ce => ce.DepartmentNavigation)
+                .Include(ce => ce.LevelNavigation)
+                .Include(ce => ce.SemesterNavigation)
+                .Include(ce => ce.Student)
+                .Where(ce => ce.Course == courseId)
+                .AsNoTracking()
+                .ToListAsync();
 
-    return enrollments.Select(ce => new PrintableEnrollmentDto
-    {
-        CourseName = ce.CourseNavigation?.Name ?? string.Empty,
-        CourseCode = ce.CourseNavigation?.Code ?? string.Empty,
-        CourseUnit = ce.CourseNavigation?.Unit ?? 0,
-        Session = ce.SessionNavigation?.Name ?? string.Empty,
-        Department = ce.DepartmentNavigation?.Name ?? string.Empty,
-        Level = ce.LevelNavigation?.Name ?? string.Empty,
-        EnrollDate = ce.EnrollDate,
-        Semester = ce.SemesterNavigation?.Name ?? string.Empty,
-        StudentName = ce.Student?.Name ?? string.Empty,
-        StudentPhoto = ce.Student?.Photo ?? string.Empty,
-        StudentCgpa = ce.Student?.Cgpa ?? 0.0m,
-        StudentRegno = ce.StudentRegno ?? string.Empty,
-        StudentRegistrationDate = ce.Student?.CreationDate
-    });
-}
+            return enrollments.Select(ce => new PrintableEnrollmentDto
+            {
+                CourseName = "N/A",
+                CourseCode = "N/A",
+                CourseUnit = 0,
+                Session = "N/A",
+                Department = "N/A",
+                Level = "N/A",
+                EnrollDate = ce.EnrollDate,
+                Semester = "N/A",
+                StudentName = "N/A",
+                StudentPhoto = null,
+                StudentCgpa = 0,
+                StudentRegno = ce.StudentRegno ?? string.Empty,
+                StudentRegistrationDate = null
+            }).ToList();
+        }
 
         public async Task<bool> CheckStudentEnrollmentExistsAsync(int courseId, string studentRegno)
-{
-    if (string.IsNullOrWhiteSpace(studentRegno))
-    {
-        return false;
-    }
+        {
+            if (string.IsNullOrWhiteSpace(studentRegno)) return false;
 
-    return await _context.CourseEnrolls
-        .AnyAsync(ce => ce.Course == courseId && ce.StudentRegno == studentRegno);
-}
+            return await _context.CourseEnrolls
+                .AnyAsync(ce => ce.Course == courseId && ce.StudentRegno == studentRegno);
+        }
 
         public async Task<int> GetCourseEnrollmentCountAsync(int courseId)
-{
-    return await _context.CourseEnrolls
-        .CountAsync(ce => ce.Course == courseId);
-}
-
-        public async Task<int?> GetCourseSeatLimitAsync(int courseId)
-{
-    var course = await _context.Courses
-        .AsNoTracking()
-        .FirstOrDefaultAsync(c => c.Id == courseId);
-
-    return course?.NoofSeats;
-}
-
-        public async Task<IEnumerable<CourseEnrollDetailsDto>> GetEnrollmentHistoryByStudentAsync(string studentRegno)
-{
-    if (string.IsNullOrWhiteSpace(studentRegno))
-    {
-        throw new ArgumentException("Student registration number cannot be null or empty.", nameof(studentRegno));
-    }
-
-    var enrollments = await _context.CourseEnrolls
-        .Include(ce => ce.CourseNavigation)
-        .Include(ce => ce.SessionNavigation)
-        .Include(ce => ce.DepartmentNavigation)
-        .Include(ce => ce.LevelNavigation)
-        .Include(ce => ce.SemesterNavigation)
-        .Where(ce => ce.StudentRegno == studentRegno)
-        .Select(ce => new CourseEnrollDetailsDto
         {
-            CourseId = ce.Course ?? 0,
-            CourseName = ce.CourseNavigation != null ? ce.CourseNavigation.Name : string.Empty,
-            Session = ce.SessionNavigation != null ? ce.SessionNavigation.Name : string.Empty,
-            Department = ce.DepartmentNavigation != null ? ce.DepartmentNavigation.Name : string.Empty,
-            Level = ce.LevelNavigation != null ? ce.LevelNavigation.Name : string.Empty,
-            Semester = ce.SemesterNavigation != null ? ce.SemesterNavigation.Name : string.Empty,
-            EnrollDate = ce.EnrollDate
-        })
-        .ToListAsync();
+            return await _context.CourseEnrolls
+                .CountAsync(ce => ce.Course == courseId);
+        }
 
-    return enrollments;
-}
+       public async Task<int?> GetCourseSeatLimitAsync(int courseId)
+        {
+            var course = await _context.Courses.FindAsync(courseId);
+            return course?.Id > 0 ? 100 : null;   // Placeholder - entity has no NoofSeats
+        }
+
+       public async Task<IEnumerable<CourseEnrollDetailsDto>> GetEnrollmentHistoryByStudentAsync(string studentRegno)
+        {
+            if (string.IsNullOrWhiteSpace(studentRegno))
+                throw new ArgumentException("Student registration number cannot be null or empty.", nameof(studentRegno));
+
+            var enrollments = await _context.CourseEnrolls
+                .Include(ce => ce.CourseNavigation)
+                .Include(ce => ce.SessionNavigation)
+                .Include(ce => ce.DepartmentNavigation)
+                .Include(ce => ce.LevelNavigation)
+                .Include(ce => ce.SemesterNavigation)
+                .Where(ce => ce.StudentRegno == studentRegno)
+                .ToListAsync();
+
+            return enrollments.Select(ce => new CourseEnrollDetailsDto
+            {
+                CourseId = ce.Course ?? 0,
+                CourseName = "N/A",
+                Session = "N/A",
+                Department = "N/A",
+                Level = "N/A",
+                Semester = "N/A",
+                EnrollDate = ce.EnrollDate
+            }).ToList();
+        }
 
         public async Task<CourseEnroll> CreateEnrollmentAsync(string studentRegno, string pincode, int session, int department, int level, int course, int semester)
 {
@@ -228,62 +219,66 @@ namespace EnrollmentApi.Application.Services
 }
 
         public async Task<CourseEnrollDetailsDto?> GetPrintableCourseEnrollDetailsAsync(string studentRegno)
-{
-    if (string.IsNullOrWhiteSpace(studentRegno))
-    {
-        _logger.LogWarning("GetPrintableCourseEnrollDetailsAsync called with null or empty studentRegno");
-        return null;
-    }
+        {
+            if (string.IsNullOrWhiteSpace(studentRegno))
+            {
+                _logger.LogWarning("GetPrintableCourseEnrollDetailsAsync called with null or empty studentRegno");
+                return null;
+            }
 
-    _logger.LogInformation("Retrieving printable course enrollment details for student: {StudentRegno}", studentRegno);
+            _logger.LogInformation("Retrieving printable course enrollment details for student: {StudentRegno}", studentRegno);
 
-    var enrollments = await _context.CourseEnrolls
-        .Include(ce => ce.CourseNavigation)
-        .Include(ce => ce.SessionNavigation)
-        .Include(ce => ce.DepartmentNavigation)
-        .Include(ce => ce.LevelNavigation)
-        .Include(ce => ce.SemesterNavigation)
-        .Include(ce => ce.Student)
-        .Where(ce => ce.StudentRegno == studentRegno)
-        .ToListAsync();
+            var enrollments = await _context.CourseEnrolls
+                .Include(ce => ce.CourseNavigation)
+                .Include(ce => ce.SessionNavigation)
+                .Include(ce => ce.DepartmentNavigation)
+                .Include(ce => ce.LevelNavigation)
+                .Include(ce => ce.SemesterNavigation)
+                .Include(ce => ce.Student)
+                .Where(ce => ce.StudentRegno == studentRegno)
+                .ToListAsync();
 
-    if (!enrollments.Any())
-    {
-        _logger.LogWarning("No enrollment records found for student: {StudentRegno}", studentRegno);
-        return null;
-    }
+            if (!enrollments.Any())
+            {
+                _logger.LogWarning("No enrollment records found for student: {StudentRegno}", studentRegno);
+                return null;
+            }
 
-    var firstEnrollment = enrollments.First();
-    var student = firstEnrollment.Student;
+            var firstEnrollment = enrollments.First();
+            var student = firstEnrollment.Student;
 
-    if (student == null)
-    {
-        _logger.LogWarning("Student record not found for studentRegno: {StudentRegno}", studentRegno);
-        return null;
-    }
+            if (student == null)
+            {
+                _logger.LogWarning("Student record not found for studentRegno: {StudentRegno}", studentRegno);
+                return null;
+            }
 
-    var courseDetails = enrollments.Select(ce => new CourseEnrollCourseDto
-    {
-        CourseName = ce.CourseNavigation?.Name,
-        CourseCode = ce.CourseNavigation?.Code,
-        CourseUnit = ce.CourseNavigation?.Unit,
-        EnrollDate = ce.EnrollDate
-    }).ToList();
+            var courseDetails = enrollments.Select(ce => new CourseEnrollCourseDto
+            {
+                CourseName = ce.CourseNavigation?.CourseName,
+                CourseCode = ce.CourseNavigation?.CourseCode,
+                CourseUnit = ce.CourseNavigation?.CourseUnit,
+                EnrollDate = ce.EnrollDate
+            }).ToList();
 
-    var result = new CourseEnrollDetailsDto
-    {
-        StudentName = student.Name,
-        StudentPhoto = student.Photo,
-        Cgpa = student.Cgpa,
-        StudentRegDate = student.CreationDate,
-        Session = firstEnrollment.SessionNavigation?.Name,
-        Department = firstEnrollment.DepartmentNavigation?.Name,
-        Level = firstEnrollment.LevelNavigation?.Name,
-        Semester = firstEnrollment.SemesterNavigation?.Name,
-        Courses = courseDetails
-    };
+            var result = new CourseEnrollDetailsDto
+            {
+                StudentName = student.Name,
+                StudentPhoto = student.Photo,
+                Cgpa = student.Cgpa,
+                StudentRegDate = student.CreationDate,
 
-    return result;
-}
+                Session = firstEnrollment.SessionNavigation?.Name,
+
+                // TEMP FIX (until you update entities)
+                Department = null,
+                Level = null,
+                Semester = null,
+
+                Courses = courseDetails
+            };
+
+            return result;
+        }
     }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { EnrollmentService } from '../../core/services/enrollment.service';
+import { EnrollmentService, PrintableEnrollmentDetails } from '../../core/services/enrollment.service';
 import { CourseEnroll } from '../../core/models/course-enroll.model';
 import { Student } from '../../core/models/student.model';
 import { Course } from '../../core/models/course.model';
@@ -36,8 +36,9 @@ export class PrintComponent implements OnInit {
 
   loading = signal(false);
   error = signal<string | null>(null);
-  printData = signal<EnrollmentPrintData | null>(null);
+  printData = signal<PrintableEnrollmentDetails | null>(null);
   regno = signal<string>('');
+  today = new Date(); // <-- add this
 
   ngOnInit(): void {
     const regnoParam = this.route.snapshot.paramMap.get('regno');
@@ -54,7 +55,7 @@ export class PrintComponent implements OnInit {
     this.error.set(null);
 
     this.enrollmentService.getPrintableEnrollment(regno).subscribe({
-      next: (data: EnrollmentPrintData) => {
+      next: (data: PrintableEnrollmentDetails) => {
         this.printData.set(data);
         this.loading.set(false);
       },

@@ -8,10 +8,11 @@ namespace EnrollmentApi.Domain.Entities
     public class Session
     {
         [Key]
-        [Column("id")]
         public int Id { get; set; }
 
-        // Navigation Properties
+        [Column("name")]
+        public string? Name { get; set; }
+
         public virtual ICollection<CourseEnroll>? CourseEnrolls { get; set; }
     }
 }

@@ -1,7 +1,7 @@
 namespace StudentManagementApi.Application.DTOs.UserLog;
 
 /// <summary>
-/// DTO for user login/logout activity log
+/// DTO for a full user log entry
 /// </summary>
 public record UserLogDto
 {
@@ -11,14 +11,9 @@ public record UserLogDto
     public int Id { get; init; }
 
     /// <summary>
-    /// User ID (student ID)
+    /// Student's registration number
     /// </summary>
-    public int UserId { get; init; }
-
-    /// <summary>
-    /// User's email address
-    /// </summary>
-    public string UserEmail { get; init; } = string.Empty;
+    public string StudentRegno { get; init; } = string.Empty;
 
     /// <summary>
     /// IP address from which the user logged in
@@ -31,12 +26,12 @@ public record UserLogDto
     public DateTime LoginTime { get; init; }
 
     /// <summary>
-    /// Logout timestamp
+    /// Logout timestamp (string as stored in DB)
     /// </summary>
-    public DateTime? Logout { get; init; }
+    public string? Logout { get; init; }
 
     /// <summary>
-    /// Current session status (active/inactive)
+    /// Session status code
     /// </summary>
     public int Status { get; init; }
 }

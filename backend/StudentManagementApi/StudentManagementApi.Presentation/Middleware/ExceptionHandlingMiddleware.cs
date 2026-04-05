@@ -83,8 +83,8 @@ namespace StudentManagementApi.Presentation.Middleware
         {
             return exception switch
             {
-                ArgumentException => HttpStatusCode.BadRequest,
                 ArgumentNullException => HttpStatusCode.BadRequest,
+                ArgumentException => HttpStatusCode.BadRequest,
                 KeyNotFoundException => HttpStatusCode.NotFound,
                 UnauthorizedAccessException => HttpStatusCode.Unauthorized,
                 InvalidOperationException => HttpStatusCode.Conflict,

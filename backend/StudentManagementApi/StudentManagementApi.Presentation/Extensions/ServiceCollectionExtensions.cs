@@ -4,7 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using StudentManagementApi.Application.Mappings;
 using StudentManagementApi.Application.Services;
-using StudentManagementApi.Application.Services.Interfaces;
+using StudentManagementApi.Application.Interfaces;
 using StudentManagementApi.Application.Validators;
 using StudentManagementApi.Domain.Repositories;
 using StudentManagementApi.Infrastructure.Data;
@@ -44,20 +44,20 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserLogRepository, UserLogRepository>();
 
         // Register Services
-        services.AddScoped<ICourseService, CourseService>();
-        services.AddScoped<ICourseEnrollService, CourseEnrollService>();
-        services.AddScoped<IDepartmentService, DepartmentService>();
-        services.AddScoped<ILevelService, LevelService>();
-        services.AddScoped<ISemesterService, SemesterService>();
-        services.AddScoped<ISessionService, SessionService>();
-        services.AddScoped<IStudentService, StudentService>();
-        services.AddScoped<IUserLogService, UserLogService>();
+        // services.AddScoped<ICourseService, CourseService>();
+        // services.AddScoped<ICourseEnrollService, CourseEnrollService>();
+        // services.AddScoped<IDepartmentService, DepartmentService>();
+        // services.AddScoped<ILevelService, LevelService>();
+        // services.AddScoped<ISemesterService, SemesterService>();
+        // services.AddScoped<ISessionService, SessionService>();
+        services.AddScoped<IStudentManagementApiService, StudentManagementApiService>();
+        // services.AddScoped<IUserLogService, UserLogService>();
 
         // Register AutoMapper
         services.AddAutoMapper(typeof(StudentManagementApiMappingProfile));
 
         // Register FluentValidation
-        services.AddValidatorsFromAssemblyContaining<StudentManagementApiRequestDtoValidator>();
+        // services.AddValidatorsFromAssemblyContaining<StudentManagementApiRequestDtoValidator>();
 
         return services;
     }

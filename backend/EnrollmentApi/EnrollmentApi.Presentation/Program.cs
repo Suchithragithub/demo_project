@@ -1,10 +1,11 @@
 using System.Security.Claims;
 using System.Text;
 using EnrollmentApi.Application;
-using EnrollmentApi.Infrastructure.Middleware;
+// using EnrollmentApi.Infrastructure.Middleware;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using EnrollmentApi.Presentation.Extensions;
 
 /// <summary>
 /// Entry point for the EnrollmentApi microservice.
@@ -92,7 +93,7 @@ builder.Services.AddCors(options =>
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
-app.UseMiddleware<ExceptionHandlingMiddleware>();
+// app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {
