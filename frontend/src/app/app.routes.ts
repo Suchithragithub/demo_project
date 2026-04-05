@@ -10,12 +10,12 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    loadComponent: () => import('./features/student-login/student-login.component').then(m => m.StudentLoginComponent)
+    loadComponent: () => import('./features/login/login.component').then(m => m.LoginComponent)
   },
   {
     path: 'logout',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/student-logout/student-logout.component').then(m => m.StudentLogoutComponent)
+    loadComponent: () => import('./features/logout/logout.component').then(m => m.LogoutComponent)
   },
   {
     path: 'change-password',
@@ -45,81 +45,81 @@ export const routes: Routes = [
   {
     path: 'print',
     canActivate: [authGuard],
-    loadComponent: () => import('./features/print-enrollment/print-enrollment.component').then(m => m.PrintEnrollmentComponent)
+    loadComponent: () => import('./features/print/print.component').then(m => m.PrintComponent)
   },
   {
     path: 'admin/login',
-    loadComponent: () => import('./features/admin-login/admin-login.component').then(m => m.AdminLoginComponent)
+    loadComponent: () => import('./features/admin/login/login.component').then(m => m.LoginComponent)
   },
   {
     path: 'admin/logout',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin-logout/admin-logout.component').then(m => m.AdminLogoutComponent)
+    loadComponent: () => import('./features/admin/logout/logout.component').then(m => m.LogoutComponent)
   },
   {
     path: 'admin/change-password',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin-change-password/admin-change-password.component').then(m => m.AdminChangePasswordComponent)
+    loadComponent: () => import('./features/admin/change-password/change-password.component').then(m => m.ChangePasswordComponent)
   },
   {
     path: 'admin/student-registration',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/student-registration/student-registration.component').then(m => m.StudentRegistrationComponent)
+    loadComponent: () => import('./features/admin/student-registration/student-registration.component').then(m => m.StudentRegistrationComponent)
   },
   {
     path: 'admin/manage-students',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/manage-students/manage-students.component').then(m => m.ManageStudentsComponent)
+    loadComponent: () => import('./features/admin/manage-students/manage-students.component').then(m => m.ManageStudentsComponent)
   },
   {
     path: 'admin/edit-student-profile',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/edit-student-profile/edit-student-profile.component').then(m => m.EditStudentProfileComponent)
+    loadComponent: () => import('./features/admin/edit-student-profile/edit-student-profile.component').then(m => m.EditStudentProfileComponent)
   },
   {
     path: 'admin/course',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/course-management/course-management.component').then(m => m.CourseManagementComponent)
+    loadComponent: () => import('./features/admin/course/course.component').then(m => m.CourseComponent)
   },
   {
     path: 'admin/edit-course',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/edit-course/edit-course.component').then(m => m.EditCourseComponent)
+    loadComponent: () => import('./features/admin/edit-course/edit-course.component').then(m => m.EditCourseComponent)
   },
   {
     path: 'admin/session',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/session-management/session-management.component').then(m => m.SessionManagementComponent)
+    loadComponent: () => import('./features/admin/session/session.component').then(m => m.SessionComponent)
   },
   {
     path: 'admin/department',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/department-management/department-management.component').then(m => m.DepartmentManagementComponent)
+    loadComponent: () => import('./features/admin/department/department.component').then(m => m.DepartmentComponent)
   },
   {
     path: 'admin/level',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/level-management/level-management.component').then(m => m.LevelManagementComponent)
+    loadComponent: () => import('./features/admin/level/level.component').then(m => m.LevelComponent)
   },
   {
     path: 'admin/semester',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/semester-management/semester-management.component').then(m => m.SemesterManagementComponent)
+    loadComponent: () => import('./features/admin/semester/semester.component').then(m => m.SemesterComponent)
   },
   {
     path: 'admin/enroll-history',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin-enroll-history/admin-enroll-history.component').then(m => m.AdminEnrollHistoryComponent)
+    loadComponent: () => import('./features/admin/enroll-history/enroll-history.component').then(m => m.EnrollHistoryComponent)
   },
   {
     path: 'admin/print',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin-print-enrollment/admin-print-enrollment.component').then(m => m.AdminPrintEnrollmentComponent)
+    loadComponent: () => import('./features/admin/print/print.component').then(m => m.PrintComponent)
   },
   {
     path: 'admin/user-log',
     canActivate: [adminGuard],
-    loadComponent: () => import('./features/user-log/user-log.component').then(m => m.UserLogComponent)
+    loadComponent: () => import('./features/admin/user-log/user-log.component').then(m => m.UserLogComponent)
   },
   {
     path: '**',

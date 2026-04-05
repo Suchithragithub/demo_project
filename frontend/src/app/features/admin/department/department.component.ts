@@ -66,7 +66,7 @@ export class DepartmentComponent implements OnInit {
       departmentName: this.departmentForm.value.department
     };
 
-    this.academicReferenceService.createDepartment(departmentData).subscribe({
+    this.academicReferenceService.createDepartment(departmentData as Department).subscribe({
       next: (response: any) => {
         this.successMessage.set('Department created successfully!');
         this.departmentForm.reset();

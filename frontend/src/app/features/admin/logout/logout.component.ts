@@ -17,6 +17,8 @@ export class LogoutComponent implements OnInit {
   loading = signal(false);
   error = signal<string | null>(null);
   logoutMessage = signal<string>('');
+  currentYear = new Date().getFullYear();
+  
 
   ngOnInit(): void {
     this.performLogout();

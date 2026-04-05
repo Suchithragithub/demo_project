@@ -45,8 +45,8 @@ export class EnrollHistoryComponent implements OnInit {
     this.loading.set(true);
     this.error.set(null);
 
-    this.enrollmentService.getEnrollmentHistory().subscribe({
-      next: (data: EnrollmentHistoryRecord[]) => {
+    this.enrollmentService.getAllEnrollmentHistory().subscribe({
+      next: (data: any[]) => {
         this.enrollmentHistory.set(data);
         this.filteredHistory.set(data);
         this.loading.set(false);

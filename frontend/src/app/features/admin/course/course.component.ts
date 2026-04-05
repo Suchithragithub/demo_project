@@ -2,8 +2,8 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
-import { Course } from '../../../models/course.model';
-import { CourseManagementService } from '../../../services/course-management.service';
+import { Course } from '../../../core/models/course.model';
+import { CourseManagementService } from '../../../core/services/course-management.service';
 import { inject } from '@angular/core';
 
 @Component({
@@ -72,7 +72,7 @@ export class CourseComponent implements OnInit {
       noofSeats: parseInt(this.courseForm.value.seatlimit, 10)
     };
 
-    this.courseManagementService.createCourse(courseData).subscribe({
+    this.courseManagementService.createCourse(courseData as Course).subscribe({
       next: (response: any) => {
         this.successMessage.set('Course created successfully!');
         this.courseForm.reset();

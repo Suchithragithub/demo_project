@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { StudentManagementService } from '../../core/services/student-management.service';
-import { Student, UserLog } from '../../models';
+import { Student } from '../../core/models/student.model';
+import { UserLog } from '../../core/models/user-log.model';
 
 @Component({
   selector: 'app-login',
@@ -84,7 +85,8 @@ export class LoginComponent implements OnInit {
       status: 1
     };
 
-    this.studentManagementService.createUserLog(userLogData).subscribe({
+    // Corrected method call here
+    this.studentManagementService.logUserActivity(userLogData).subscribe({
       next: () => {
         console.log('User activity logged successfully');
       },
